@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a20">
+  <title>强化学习技术图谱 · RL Frontier</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="graph-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame">
+      <nav class="topline" aria-label="项目导航"><span class="brand"><span class="brand-mark" aria-hidden="true">↗</span> RL / FRONTIER</span><a href="https://github.com/ZaynLeung/Reinforcement-Learning-Frontier">GitHub 仓库 ↗</a></nav>
+      <div class="intro">
+        <div><p class="eyebrow">FIELD GUIDE <span> / </span> 01</p><h1>强化学习<span>技术图谱</span></h1><p class="lede">从决策基础到训练与评估，沿技术关系探索强化学习。</p></div>
+        <div class="figures" aria-label="图谱规模"><div><strong id="topic-total">—</strong><small>技术主题</small></div><div><strong id="relation-total">—</strong><small>定向关系</small></div></div>
+      </div>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="tools" aria-label="图谱筛选">
+      <label class="search"><span>搜索技术</span><input id="search" type="search" placeholder="例如 PPO、离线强化学习" autocomplete="off"></label>
+      <label><span>技术分类</span><select id="group"><option value="">全部分类</option></select></label>
+      <label><span>关系类型</span><select id="relation"><option value="">全部关系</option></select></label>
+      <button id="reset" type="button">重置</button>
+    </div>
+    <div class="board">
+      <section class="panel map-panel" aria-labelledby="network-title">
+        <div class="map-header"><div><p class="eyebrow">01 / NETWORK</p><h2 id="network-title">技术关系网络</h2></div><p id="visible-count" role="status"></p></div>
+        <div id="legend" class="legend" aria-label="分类图例"></div>
+        <div class="map-scroll" tabindex="0" role="region" aria-label="可滚动的强化学习图谱"><svg id="graph" viewBox="0 0 1000 536" role="group" aria-label="强化学习技术关系图"></svg></div>
+        <div class="map-footer"><p>选择节点查看相邻关系 · 可用 Tab 和 Enter 操作</p><div class="zoom" aria-label="缩放图谱"><button id="zoom-out" type="button" aria-label="缩小">−</button><button id="fit" type="button" aria-label="恢复默认视图">适配</button><button id="zoom-in" type="button" aria-label="放大">＋</button></div></div>
+        <noscript>此图谱需要 JavaScript。可在 GitHub 仓库中阅读主题文档。</noscript>
+      </section>
+      <aside class="panel inspector" aria-labelledby="details-title">
+        <div class="details" id="details" aria-live="polite"><p class="eyebrow">02 / INSPECTOR</p><h2 id="details-title">探索技术主题</h2><p>选择一个技术节点，查看主题说明、资源入口和带方向的关系。</p></div>
+        <div class="topics"><p class="eyebrow" id="topics-title">主题索引</p><ul id="topics" aria-labelledby="topics-title"></ul></div>
+      </aside>
+    </div>
+    <footer class="site-footer"><span>RL FRONTIER / KNOWLEDGE NETWORK</span><a href="https://github.com/ZaynLeung/Reinforcement-Learning-Frontier#contents">阅读完整资源目录 ↗</a></footer>
+  </main>
+</body>
+</html>

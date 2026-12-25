@@ -7,4 +7,5 @@ Maintain a reinforcement learning research catalog rather than an implementation
 - Use stable English headings and short topic descriptions. Use `Year | Resource | Why it matters` tables under each topic, newest first when publication years are known. Use `—` for evergreen tooling.
 - Keep `News` for releases or large structural changes.
 - Run `node scripts/check-docs.cjs` from the root after editing Markdown.
+- When a topic heading changes, update the [knowledge network](knowledge-network/README.md) in the same commit. Model technologies and concepts, not individual papers.
 - Use Conventional Commits and annotate milestone tags.

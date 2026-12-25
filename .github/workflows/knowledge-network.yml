@@ -1,0 +1,65 @@
+name: Knowledge network
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node knowledge-network/validate.cjs
+      - run: node --check knowledge-network/app.js
+      - name: Smoke-test the standalone site in Chrome
+        run: node --test knowledge-network/browser.test.cjs
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Assemble the Pages site
+        run: |
+          mkdir -p _site/knowledge-network
+          for file in index.html style.css app.js graph-data.js; do
+            cp "knowledge-network/$file" "_site/knowledge-network/$file"
+          done
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta http-equiv="refresh" content="0; url=./knowledge-network/">
+            <title>Reinforcement Learning Knowledge Network</title>
+          </head>
+          <body>
+            <p><a href="./knowledge-network/">Open the Reinforcement Learning Knowledge Network</a>.</p>
+          </body>
+          </html>
+          HTML
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

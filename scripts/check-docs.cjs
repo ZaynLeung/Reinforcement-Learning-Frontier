@@ -16,7 +16,7 @@ function missingLink(from, link) {
 }
 
 if (require.main === module) {
-  const files = ['README.md', 'AGENTS.md', ...fs.readdirSync(path.join(root, 'docs'))
+  const files = ['README.md', 'AGENTS.md', 'knowledge-network/README.md', ...fs.readdirSync(path.join(root, 'docs'))
     .filter(name => name.endsWith('.md')).map(name => path.join('docs', name))];
   for (const name of files) {
     const file = path.join(root, name);

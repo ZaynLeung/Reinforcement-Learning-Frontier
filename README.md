@@ -16,6 +16,7 @@ This is a research resource catalog, not a training framework. It emphasizes pri
 
 ## News
 
+- **v1.0.0** — Interactive reinforcement learning knowledge network.
 - **v0.5.0** — Initial topic catalog and contribution guidelines.
 
 ## Contents
@@ -27,6 +28,10 @@ This is a research resource catalog, not a training framework. It emphasizes pri
 | [Extensions](docs/extensions.md) | Offline RL, imitation learning, multi-agent RL, safe RL |
 | [Infrastructure](docs/infrastructure.md) | Environments, benchmark datasets, training libraries, evaluation |
 | [Surveys & Tutorials](docs/surveys.md) | Textbooks, implementation guides, literature reviews |
+
+## Knowledge Network
+
+[Explore the interactive graph](https://zaynleung.github.io/Reinforcement-Learning-Frontier/knowledge-network/) or [open it locally](knowledge-network/README.md). Search in Chinese or English, filter by topic and relationship, and follow each node back to the catalog.
 
 ## Contributing
 
